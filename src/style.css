@@ -1,7 +1,16 @@
 :root {
+  color-scheme: light;
   font-family: system-ui, sans-serif;
-  color: #1f2328;
-  background: #f6f8fa;
+  color: light-dark(#1f2328, #e6edf3);
+  background: light-dark(#f6f8fa, #010409);
+}
+
+:root:has([data-theme='dark']) {
+  color-scheme: dark;
+}
+
+:root:has([data-theme='system']) {
+  color-scheme: light dark;
 }
 
 body {
@@ -11,16 +20,10 @@ body {
 .shell {
   max-width: 48rem;
   margin: 3rem auto;
-  background: #fff;
-  border: 1px solid #d0d7de;
+  background: light-dark(#fff, #0d1117);
+  border: 1px solid light-dark(#d0d7de, #30363d);
   border-radius: 12px;
   overflow: hidden;
-}
-
-.shell[data-theme='dark'] {
-  color: #e6edf3;
-  background: #0d1117;
-  border-color: #30363d;
 }
 
 .header {
@@ -28,7 +31,7 @@ body {
   gap: 1.5rem;
   align-items: center;
   padding: 1rem 2rem;
-  border-bottom: 1px solid #d0d7de;
+  border-bottom: 1px solid light-dark(#d0d7de, #30363d);
 }
 
 .header h1 {
@@ -92,7 +95,8 @@ textarea,
 button {
   padding: 0.5rem 0.75rem;
   font: inherit;
-  border: 1px solid #d0d7de;
+  background: light-dark(#fff, #0d1117);
+  border: 1px solid light-dark(#d0d7de, #30363d);
   border-radius: 6px;
 }
 
@@ -103,7 +107,7 @@ input[type='radio'] {
 
 button {
   cursor: pointer;
-  background: #f6f8fa;
+  background: light-dark(#f6f8fa, #21262d);
 }
 
 button.primary {
@@ -123,7 +127,7 @@ button.primary {
 fieldset {
   display: flex;
   gap: 1rem;
-  border: 1px solid #d0d7de;
+  border: 1px solid light-dark(#d0d7de, #30363d);
   border-radius: 6px;
 }
 
@@ -140,11 +144,11 @@ fieldset {
   gap: 0.75rem;
   align-items: center;
   padding: 0.5rem 0;
-  border-bottom: 1px solid #eaeef2;
+  border-bottom: 1px solid light-dark(#eaeef2, #21262d);
 }
 
 .issue-key {
-  color: #656d76;
+  color: light-dark(#656d76, #9198a1);
   font-variant-numeric: tabular-nums;
 }
 
@@ -155,7 +159,7 @@ fieldset {
 
 .issue-assignee,
 .member-email {
-  color: #656d76;
+  color: light-dark(#656d76, #9198a1);
   font-size: 0.875rem;
 }
 
@@ -163,32 +167,32 @@ fieldset {
   padding: 0.125rem 0.5rem;
   font-size: 0.75rem;
   border-radius: 999px;
-  background: #eaeef2;
+  background: light-dark(#eaeef2, #30363d);
 }
 
 .priority-high,
 .priority-urgent {
-  color: #82071e;
-  background: #ffebe9;
+  color: light-dark(#82071e, #ffa198);
+  background: light-dark(#ffebe9, #490202);
 }
 
 .invited {
-  color: #0a3069;
-  background: #ddf4ff;
+  color: light-dark(#0a3069, #a5d6ff);
+  background: light-dark(#ddf4ff, #0c2d6b);
 }
 
 .notice {
-  color: #116329;
+  color: light-dark(#116329, #3fb950);
 }
 
 .error {
   margin: 0;
-  color: #cf222e;
+  color: light-dark(#cf222e, #f85149);
 }
 
 .empty,
 .count {
-  color: #656d76;
+  color: light-dark(#656d76, #9198a1);
 }
 
 .summary {
