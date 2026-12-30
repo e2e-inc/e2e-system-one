@@ -2,6 +2,8 @@
 
 A small issue tracker tested end to end with a decision model instead of an LLM agent: [e2e](https://www.npmjs.com/package/e2e) runs every `agent.act` and `agent.assert` through TypeSafe Jev with [`@e2e-dev/decision`](https://e2e.com/docs/decision-models), and leaves out the tests a change can't affect with [`decisionFilter()`](https://e2e.com/docs/filters).
 
+![Tracker's Issues page showing six seeded issues, search and status filters, and navigation to New issue, Team, and Settings](docs/screenshot.png)
+
 ## How it works
 
 Tracker is a Vite + React app with four areas, each in its own folder so a change touches one of them:
@@ -51,7 +53,9 @@ Create a key under [AI Gateway → API keys](https://vercel.com/d?to=%2F%5Bteam%
 
 ## End-to-end tests
 
-Install Chromium once, then run the suite. [`e2e.config.ts`](e2e.config.ts) starts the dev server itself.
+The four test files cover filtering and updating issues ([`tests/issues.e2e.ts`](tests/issues.e2e.ts)), creating an issue and checking title validation ([`tests/new-issue.e2e.ts`](tests/new-issue.e2e.ts)), inviting and removing team members ([`tests/team.e2e.ts`](tests/team.e2e.ts)), and saving preferences ([`tests/settings.e2e.ts`](tests/settings.e2e.ts)). Every test drives the page with an `agent.act` step and checks the result with exact locators, and some add an `agent.assert`.
+
+Install Chromium once (add `--with-deps` on a bare Linux machine), then run the suite. [`e2e.config.ts`](e2e.config.ts) starts the dev server itself (set `APP_PORT` to use a port other than `5173`).
 
 ```bash
 pnpm exec e2e-web install chromium
@@ -95,6 +99,7 @@ Without `--changed-since`, every test runs. A change to `e2e.config.ts` or `pnpm
 | ---------------- | -------------------------------------------------- |
 | `pnpm dev`       | Start the dev server on port 5173                  |
 | `pnpm build`     | Build for production                               |
+| `pnpm preview`   | Preview the production build                       |
 | `pnpm lint`      | Lint with oxlint                                   |
 | `pnpm fmt`       | Format with oxfmt (`pnpm fmt:check` to check only) |
 | `pnpm typecheck` | Type-check with tsc                                |
